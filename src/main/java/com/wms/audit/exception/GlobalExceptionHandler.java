@@ -23,13 +23,13 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ResponseWrapper<Void>> handleValidation(MethodArgumentNotValidException ex, Locale locale) {
         List<String> messages = ex.getBindingResult().getAllErrors().stream().map(err -> err.getDefaultMessage()).collect(Collectors.toList());
-        return ResponseEntity.badRequest().body(ApiResponseUtil.validationErrors(messages));
+        return ResponseEntity.badRequest().body(ApiResponseUtil.validationMessages(messages));
     }
 
     @ExceptionHandler(ConstraintViolationException.class)
     public ResponseEntity<ResponseWrapper<Void>> handleConstraint(ConstraintViolationException ex, Locale locale) {
         List<String> messages = ex.getConstraintViolations().stream().map(v -> v.getMessage()).collect(Collectors.toList());
-        return ResponseEntity.badRequest().body(ApiResponseUtil.validationErrors(messages));
+        return ResponseEntity.badRequest().body(ApiResponseUtil.validationMessages(messages));
     }
 
     @ExceptionHandler(Exception.class)
